@@ -14,6 +14,7 @@ import Contact from './sections/Contact';
 import PrimePhone from './pages/PrimePhone';
 import RealEstate from './pages/RealEstate';
 import AIInterior from './pages/AIInterior';
+import SmartPriceIntelligence from './pages/SmartPriceIntelligence';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -89,6 +90,15 @@ function App() {
           path="/projects/ai-interior"
           element={<AIInteriorPage />}
         />
+        <Route
+          path="/projects/smart-price-intelligence"
+          element={
+          <>
+          <Navbar />
+          <SmartPriceIntelligence />
+    </>
+  }
+/>
       </Routes>
     </>
   );

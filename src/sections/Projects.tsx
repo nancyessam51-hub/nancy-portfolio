@@ -7,6 +7,7 @@ import {
   Smartphone,
   Sofa,
   Clock3,
+  ChartNoAxesCombined,
 } from 'lucide-react';
 
 const projects = [
@@ -46,18 +47,27 @@ const projects = [
     image: '/images/ai-interior/Dashboard.png',
     path: '/projects/ai-interior',
   },
-  {
-    title: 'Coming Soon',
-    subtitle: 'New Project',
-    description:
-      'A new project is currently in the works. More details will be shared soon.',
-    technologies: [],
-    icon: Clock3,
-    status: 'Coming Soon',
-    comingSoon: true,
-    image: undefined,
-    path: undefined,
-  },
+  
+{
+  title: 'Smart Price Intelligence',
+  subtitle: 'Price Comparison & Market Intelligence Platform',
+  description:
+    'An intelligent B2C and B2B platform that helps consumers compare product prices and track price trends, while enabling businesses to monitor competitors, analyze market positioning, and gain AI-assisted pricing insights.',
+  technologies: [
+    'React',
+    'TypeScript',
+    'Vite',
+    'Axios',
+    'React Router',
+    'Recharts',
+  ],
+  icon: ChartNoAxesCombined,
+  status: 'Frontend Completed',
+  comingSoon: false,
+  image: '/images/smart-price-intelligence/Dashboard.png',
+  path: '/projects/smart-price-intelligence',
+},
+
   {
     title: 'Coming Soon',
     subtitle: 'New Project',
@@ -202,15 +212,16 @@ function Projects() {
                     {project.description}
                   </p>
 
-                  {!project.comingSoon && (
-                    <div className="project-technologies">
-                      {project.technologies.map((technology) => (
-                        <span key={technology}>
-                          {technology}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  {!project.comingSoon &&
+                    project.technologies.length > 0 && (
+                      <div className="project-technologies">
+                        {project.technologies.map((technology) => (
+                          <span key={technology}>
+                            {technology}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                 </div>
               </motion.article>
             );
